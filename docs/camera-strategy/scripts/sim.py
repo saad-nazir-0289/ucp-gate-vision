@@ -29,6 +29,8 @@ CAMERAS = {
     #            px    hfov  DR(dB) K(lux*s)  IR-equivalent lux at night
     "EXIST":   dict(px=2560, hfov=88, dr=70,  k=2.0, ir=60),
     "VARI":    dict(px=2688, hfov=40, dr=120, k=1.0, ir=150),   # 4MP motorised varifocal, true WDR
+    # "heavy" camera: 8 MP (3840 px) on the same 1/2.7" sensor class -> pixels 2.25x smaller, needs ~2.25x light
+    "EXIST8MP": dict(px=3840, hfov=88, dr=70,  k=4.5, ir=60),
     "ANPR":    dict(px=2688, hfov=28, dr=120, k=0.5, ir=700),   # dedicated ANPR cam w/ IR strobe
 }
 
@@ -151,6 +153,11 @@ def views(sc):
                       added_lux=450, occl={"car": .04, "bike": .18}, preproc=True)
         S += [dict(dir="entry", seen="rear", bright=False, **common),
               dict(dir="exit", seen="front", bright=False, glare=True, **common)]
+    elif sc == "H1":  # S2 but the camera is replaced by an 8 MP ("heavy") camera, same lens angle
+        common = dict(cam="EXIST8MP", zone=(8, 4.2), height=2.6, lanes_in_view=2, shutter=1/500,
+                      added_lux=450, occl={"car": .04, "bike": .18})
+        S += [dict(dir="entry", seen="rear", bright=False, **common),
+              dict(dir="exit", seen="front", bright=False, glare=True, **common)]
     elif sc == "S4":  # optical zoom on 3 cams (if lens allows) to ~40 deg: plate pixels up, second lane lost
         common = dict(cam=dict(CAMERAS["EXIST"], hfov=40), zone=(8, 4.2), height=2.6, lanes_in_view=2,
                       shutter=1/500, added_lux=450, occl={"car": .04, "bike": .18})
@@ -188,6 +195,7 @@ SCEN_LABEL = {
     "S2": "S2 S1 + LED lighting",
     "S3": "S3 S2 + heavy preprocessing",
     "S4": "S4 S2 + optical zoom",
+    "H1": "H1 S2 with an 8 MP camera",
     "S5": "S5 Pair per gate, existing model",
     "S6": "S6 S5 + LED on exit camera",
     "S7": "S7 Pair: existing entry + WDR exit",
@@ -264,6 +272,7 @@ PRICE = {  # (low, high) - CASH only. Mounting/repositioning labour is done by u
     "cam_basic": (9000, 16000),        # 4MP fixed-lens IP bullet
     "cam_vari": (16000, 37000),        # 4MP motorised varifocal 120 dB WDR (e.g. DS-2CD1641FWD-IZ / DS-2CD2643G2-IZS)
     "cam_anpr": (120000, 300000),      # dedicated ANPR camera - price on request locally; assumption
+    "cam_8mp":   (22_000, 45_000),   # 8 MP IP bullet, PK retail band (assumption; quote needed)
     "point_mat": (5000, 12000),        # materials for a NEW camera point: Cat6 run, PoE port share, bracket
     "led": (6000, 15000),              # 100 W LED flood + fitting hardware (fitting done by management)
     "gpu_pc": (230000, 330000),        # desktop with RTX 5060 (card ~PKR 100-128k)
@@ -275,13 +284,14 @@ def cost(sc):
         lo += PRICE[item][0] * qty; hi += PRICE[item][1] * qty
     if sc in ("S0", "S1"): pass                          # repositioning = management time only
     elif sc in ("S2", "S3", "S4"): add("led", 6)         # 2 floods per gate
+    elif sc == "H1": add("led", 6); add("cam_8mp", 3)
     elif sc == "S5": add("point_mat", 3)                 # 3 extra cameras from campus stock
     elif sc == "S6": add("point_mat", 3); add("led", 3)
     elif sc == "S7": add("point_mat", 3); add("cam_vari", 3); add("led", 3)
     elif sc == "S8": add("point_mat", 3); add("cam_vari", 6); add("led", 3)
     elif sc == "S9": add("point_mat", 3); add("cam_anpr", 6)
     return lo, hi
-CAM_COUNT = {"S0": 3, "S1": 3, "S2": 3, "S3": 3, "S4": 3, "S5": 6, "S6": 6, "S7": 6, "S8": 6, "S9": 6}
+CAM_COUNT = {"H1": 3, "S0": 3, "S1": 3, "S2": 3, "S3": 3, "S4": 3, "S5": 6, "S6": 6, "S7": 6, "S8": 6, "S9": 6}
 CAM_KIND = {k: ("shared" if CAM_COUNT[k] == 3 else "lane") for k in CAM_COUNT}
 
 if __name__ == "__main__":

@@ -1,0 +1,181 @@
+{
+ "res": {
+  "S0": {
+   "day_car": 0.896739453819209,
+   "day_bike": 0.3589815067396525,
+   "backlit_car": 0.17591524522798485,
+   "backlit_bike": 0.019441041684332725,
+   "night_car": 0.5532873334575702,
+   "night_bike": 0.08067432848654757,
+   "avg_car": 0.6667115820105546,
+   "avg_bike": 0.22149661916531233,
+   "cost_lo": 0.0,
+   "cost_hi": 0.0,
+   "label": "A. Today: 1 camera per gate",
+   "allowed": true
+  },
+  "S1": {
+   "day_car": 0.9193864924543513,
+   "day_bike": 0.4420595005201663,
+   "backlit_car": 0.9193086567020053,
+   "backlit_bike": 0.44189416532211373,
+   "night_car": 0.8686731394505223,
+   "night_bike": 0.4152414683957533,
+   "avg_car": 0.906692587052925,
+   "avg_bike": 0.4353219254494526,
+   "cost_lo": 0.0,
+   "cost_hi": 0.0,
+   "label": "B. 1 per gate, repositioned + settings",
+   "allowed": true
+  },
+  "S2": {
+   "day_car": 0.9205383153471991,
+   "day_bike": 0.4431207745446789,
+   "backlit_car": 0.9204641805483031,
+   "backlit_bike": 0.44295925475760567,
+   "night_car": 0.9191942374859869,
+   "night_bike": 0.4421863186346865,
+   "avg_car": 0.9201874689221169,
+   "avg_bike": 0.4428548566097662,
+   "cost_lo": 36000.0,
+   "cost_hi": 90000.0,
+   "label": "C. B + LED light",
+   "allowed": true
+  },
+  "S3": {
+   "day_car": 0.9320646888329547,
+   "day_bike": 0.4963382277119525,
+   "backlit_car": 0.9320434156517667,
+   "backlit_bike": 0.4962548941146703,
+   "night_car": 0.9315998532511014,
+   "night_bike": 0.49583922699544525,
+   "avg_car": 0.9319442253012539,
+   "avg_bike": 0.49619681081336925,
+   "cost_lo": 36000.0,
+   "cost_hi": 90000.0,
+   "label": "D. C + heavy preprocessing",
+   "allowed": false
+  },
+  "H1": {
+   "day_car": 0.9349529380707717,
+   "day_bike": 0.52645350487545,
+   "backlit_car": 0.934946554418776,
+   "backlit_bike": 0.5264337305748983,
+   "night_car": 0.9335043834041002,
+   "night_bike": 0.5250815516744441,
+   "avg_car": 0.9345895226737048,
+   "avg_bike": 0.5261065617150882,
+   "cost_lo": 102000.0,
+   "cost_hi": 225000.0,
+   "label": "E. C with an 8 MP camera",
+   "allowed": false
+  },
+  "S6": {
+   "day_car": 0.9532443508384167,
+   "day_bike": 0.8391186080263912,
+   "backlit_car": 0.953226495171152,
+   "backlit_bike": 0.8390257982090759,
+   "night_car": 0.9486525811752908,
+   "night_bike": 0.8311736882378498,
+   "avg_car": 0.9520928372891824,
+   "avg_bike": 0.8371138161157928,
+   "cost_lo": 33000.0,
+   "cost_hi": 81000.0,
+   "label": "F. Entry/exit pair, 4 MP (campus model) + LED",
+   "allowed": true
+  },
+  "S7": {
+   "day_car": 0.9542305277148839,
+   "day_bike": 0.8554955763306381,
+   "backlit_car": 0.9541726952747382,
+   "backlit_bike": 0.8555206433924767,
+   "night_car": 0.9497552674064884,
+   "night_bike": 0.8479370106826023,
+   "avg_car": 0.953100146149756,
+   "avg_bike": 0.8536109483309969,
+   "cost_lo": 81000.0,
+   "cost_hi": 192000.0,
+   "label": "G. Pair: campus 4 MP entry + 4 MP WDR exit",
+   "allowed": true
+  }
+ },
+ "proc": {
+  "single": {
+   "label": "1 camera per gate (4 MP)",
+   "cams": 1,
+   "cpu_box": {
+    "frame_ms": 516.46,
+    "infer": 653.075,
+    "pre": 0.0,
+    "decode": 140.0,
+    "total": 793.075
+   },
+   "gpu": {
+    "frame_ms": 52.93633333333334,
+    "infer": 73.67041666666667,
+    "pre": 0.0,
+    "decode": 140.0,
+    "total": 213.67041666666665
+   }
+  },
+  "pre": {
+   "label": "1 camera + heavy preprocessing",
+   "cams": 1,
+   "cpu_box": {
+    "frame_ms": 1098.6460000000002,
+    "infer": 653.075,
+    "pre": 727.7325000000002,
+    "decode": 140.0,
+    "total": 1520.8075000000003
+   },
+   "gpu": {
+    "frame_ms": 111.15493333333333,
+    "infer": 73.67041666666667,
+    "pre": 72.77324999999999,
+    "decode": 140.0,
+    "total": 286.4436666666667
+   }
+  },
+  "8mp": {
+   "label": "1 camera per gate, 8 MP",
+   "cams": 1,
+   "cpu_box": {
+    "frame_ms": 523.96,
+    "infer": 662.45,
+    "pre": 0.0,
+    "decode": 242.0,
+    "total": 904.45
+   },
+   "gpu": {
+    "frame_ms": 53.43633333333334,
+    "infer": 74.29541666666667,
+    "pre": 0.0,
+    "decode": 242.0,
+    "total": 316.29541666666665
+   }
+  },
+  "pair": {
+   "label": "Entry/exit pair (2 x 4 MP)",
+   "cams": 2,
+   "cpu_box": {
+    "frame_ms": 226.35999999999999,
+    "infer": 580.9,
+    "pre": 0.0,
+    "decode": 280.0,
+    "total": 860.9
+   },
+   "gpu": {
+    "frame_ms": 25.184666666666665,
+    "infer": 77.96166666666666,
+    "pre": 0.0,
+    "decode": 280.0,
+    "total": 357.96166666666664
+   }
+  }
+ },
+ "decode": {
+  "4MP": 7.0,
+  "8MP": 12.1
+ },
+ "det8": 7.5
+}
