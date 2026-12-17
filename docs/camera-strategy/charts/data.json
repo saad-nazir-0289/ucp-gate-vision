@@ -29,8 +29,8 @@
    "backlit_bike": 0.44189416532211373,
    "night_car": 0.8686731394505223,
    "night_bike": 0.4152414683957533,
-   "cost_lo": 15000.0,
-   "cost_hi": 37500.0,
+   "cost_lo": 0.0,
+   "cost_hi": 0.0,
    "cams": 3,
    "rho_cpu_laptop": 5.057985,
    "frame_ms_cpu_laptop": 1342.796,
@@ -51,8 +51,8 @@
    "backlit_bike": 0.44295925475760567,
    "night_car": 0.9191942374859869,
    "night_bike": 0.4421863186346865,
-   "cost_lo": 63000.0,
-   "cost_hi": 157500.0,
+   "cost_lo": 36000.0,
+   "cost_hi": 90000.0,
    "cams": 3,
    "rho_cpu_laptop": 5.057985,
    "frame_ms_cpu_laptop": 1342.796,
@@ -73,8 +73,8 @@
    "backlit_bike": 0.4962548941146703,
    "night_car": 0.9315998532511014,
    "night_bike": 0.49583922699544525,
-   "cost_lo": 63000.0,
-   "cost_hi": 157500.0,
+   "cost_lo": 36000.0,
+   "cost_hi": 90000.0,
    "cams": 3,
    "rho_cpu_laptop": 10.734298500000003,
    "frame_ms_cpu_laptop": 2856.4796000000006,
@@ -95,8 +95,8 @@
    "backlit_bike": 0.2944961794366558,
    "night_car": 0.5190148154668488,
    "night_bike": 0.2942544678160126,
-   "cost_lo": 63000.0,
-   "cost_hi": 157500.0,
+   "cost_lo": 36000.0,
+   "cost_hi": 90000.0,
    "cams": 3,
    "rho_cpu_laptop": 5.057985,
    "frame_ms_cpu_laptop": 1342.796,
@@ -117,8 +117,8 @@
    "backlit_bike": 0.6243029417923021,
    "night_car": 0.944167776933855,
    "night_bike": 0.8323413231237714,
-   "cost_lo": 45000.0,
-   "cost_hi": 112500.0,
+   "cost_lo": 15000.0,
+   "cost_hi": 36000.0,
    "cams": 6,
    "rho_cpu_laptop": 4.45902,
    "frame_ms_cpu_laptop": 588.536,
@@ -139,8 +139,8 @@
    "backlit_bike": 0.8390257982090759,
    "night_car": 0.9486525811752908,
    "night_bike": 0.8311736882378498,
-   "cost_lo": 69000.0,
-   "cost_hi": 172500.0,
+   "cost_lo": 33000.0,
+   "cost_hi": 81000.0,
    "cams": 6,
    "rho_cpu_laptop": 4.45902,
    "frame_ms_cpu_laptop": 588.536,
@@ -155,14 +155,14 @@
    "car_avg": 0.9520928372891824
   },
   "S7": {
-   "day_car": 0.9542312034338667,
-   "day_bike": 0.855536775936131,
-   "backlit_car": 0.9541737018549383,
-   "backlit_bike": 0.8555658086634776,
-   "night_car": 0.9497560602059744,
-   "night_bike": 0.8479794700349286,
-   "cost_lo": 117000.0,
-   "cost_hi": 283500.0,
+   "day_car": 0.9542305277148839,
+   "day_bike": 0.8554955763306381,
+   "backlit_car": 0.9541726952747382,
+   "backlit_bike": 0.8555206433924767,
+   "night_car": 0.9497552674064884,
+   "night_bike": 0.8479370106826023,
+   "cost_lo": 81000.0,
+   "cost_hi": 192000.0,
    "cams": 6,
    "rho_cpu_laptop": 4.45902,
    "frame_ms_cpu_laptop": 588.536,
@@ -173,18 +173,18 @@
    "rho_gpu": 0.23388499999999998,
    "frame_ms_gpu": 25.184666666666665,
    "lat_gpu": 0.029028943154748306,
-   "bike_avg": 0.8536532560062997,
-   "car_avg": 0.953100917311108
+   "bike_avg": 0.8536109483309969,
+   "car_avg": 0.9531001461497559
   },
   "S8": {
-   "day_car": 0.9552035759617392,
-   "day_bike": 0.8633506127975573,
-   "backlit_car": 0.9551563834730079,
-   "backlit_bike": 0.8632859260685708,
-   "night_car": 0.9549732708311491,
-   "night_bike": 0.8629626666449308,
-   "cost_lo": 180000.0,
-   "cost_hi": 432000.0,
+   "day_car": 0.9552008873121527,
+   "day_bike": 0.8632570412287355,
+   "backlit_car": 0.9551533380889781,
+   "backlit_bike": 0.8631887334029387,
+   "night_car": 0.9549689715197249,
+   "night_bike": 0.862848361872073,
+   "cost_lo": 129000.0,
+   "cost_hi": 303000.0,
    "cams": 6,
    "rho_cpu_laptop": 4.45902,
    "frame_ms_cpu_laptop": 588.536,
@@ -195,18 +195,18 @@
    "rho_gpu": 0.23388499999999998,
    "frame_ms_gpu": 25.184666666666665,
    "lat_gpu": 0.029028943154748306,
-   "bike_avg": 0.8632406889136034,
-   "car_avg": 0.9551365611813456
+   "bike_avg": 0.8631412098244107,
+   "car_avg": 0.9551333985194108
   },
   "S9": {
-   "day_car": 0.9553869021693396,
-   "day_bike": 0.8637506559256114,
-   "backlit_car": 0.9542003957296603,
-   "backlit_bike": 0.8614686101578765,
-   "night_car": 0.9554519167001633,
-   "night_bike": 0.8638825277220497,
-   "cost_lo": 780000.0,
-   "cost_hi": 1950000.0,
+   "day_car": 0.9553863382187313,
+   "day_bike": 0.8637096078210755,
+   "backlit_car": 0.9541966324337824,
+   "backlit_bike": 0.8613690568980477,
+   "night_car": 0.9554515385793579,
+   "night_bike": 0.8638452858350987,
+   "cost_lo": 735000.0,
+   "cost_hi": 1836000.0,
    "cams": 6,
    "rho_cpu_laptop": 4.45902,
    "frame_ms_cpu_laptop": 588.536,
@@ -217,8 +217,8 @@
    "rho_gpu": 0.23388499999999998,
    "frame_ms_gpu": 25.184666666666665,
    "lat_gpu": 0.029028943154748306,
-   "bike_avg": 0.8633272147211741,
-   "car_avg": 0.9551658545141097
+   "bike_avg": 0.8632754171399758,
+   "car_avg": 0.9551646971518982
   }
  },
  "fps": {
@@ -335,27 +335,34 @@
     32.52834987334986,
     76.98855446730668
    ]
+  ],
+  [
+   "Traffic not kept to its side: each pair camera covers the full road",
+   [
+    44.191908367847056,
+    71.27377895908278
+   ]
   ]
  ],
  "comp": {
-  "3 shared cams, today's pipeline|cpu_laptop|ms": 1342.796,
-  "3 shared cams, today's pipeline|cpu_laptop|cap": 0.41518509841369633,
-  "3 shared cams, today's pipeline|cpu_box|ms": 516.46,
-  "3 shared cams, today's pipeline|cpu_box|cap": 1.0718523906136352,
-  "3 shared cams, today's pipeline|gpu|ms": 52.93633333333334,
-  "3 shared cams, today's pipeline|gpu|cap": 9.501778755606331,
-  "Shared cams + heavy preprocessing|cpu_laptop|ms": 2856.4796000000006,
-  "Shared cams + heavy preprocessing|cpu_laptop|cap": 0.1956345819896847,
-  "Shared cams + heavy preprocessing|cpu_box|ms": 1098.6460000000002,
-  "Shared cams + heavy preprocessing|cpu_box|cap": 0.5069497377440373,
-  "Shared cams + heavy preprocessing|gpu|ms": 111.15493333333333,
-  "Shared cams + heavy preprocessing|gpu|cap": 4.779995037909913,
-  "Per-lane cams (640 px input)|cpu_laptop|ms": 588.536,
-  "Per-lane cams (640 px input)|cpu_laptop|cap": 0.9419110028661005,
-  "Per-lane cams (640 px input)|cpu_box|ms": 226.35999999999999,
-  "Per-lane cams (640 px input)|cpu_box|cap": 2.410053365467378,
-  "Per-lane cams (640 px input)|gpu|ms": 25.184666666666665,
-  "Per-lane cams (640 px input)|gpu|cap": 17.957543237060946
+  "1 camera per gate, today's pipeline|cpu_laptop|ms": 1342.796,
+  "1 camera per gate, today's pipeline|cpu_laptop|cap": 0.41518509841369633,
+  "1 camera per gate, today's pipeline|cpu_box|ms": 516.46,
+  "1 camera per gate, today's pipeline|cpu_box|cap": 1.0718523906136352,
+  "1 camera per gate, today's pipeline|gpu|ms": 52.93633333333334,
+  "1 camera per gate, today's pipeline|gpu|cap": 9.501778755606331,
+  "1 camera per gate + heavy preprocessing|cpu_laptop|ms": 2856.4796000000006,
+  "1 camera per gate + heavy preprocessing|cpu_laptop|cap": 0.1956345819896847,
+  "1 camera per gate + heavy preprocessing|cpu_box|ms": 1098.6460000000002,
+  "1 camera per gate + heavy preprocessing|cpu_box|cap": 0.5069497377440373,
+  "1 camera per gate + heavy preprocessing|gpu|ms": 111.15493333333333,
+  "1 camera per gate + heavy preprocessing|gpu|cap": 4.779995037909913,
+  "Entry/exit pair cams (640 px input)|cpu_laptop|ms": 588.536,
+  "Entry/exit pair cams (640 px input)|cpu_laptop|cap": 0.9419110028661005,
+  "Entry/exit pair cams (640 px input)|cpu_box|ms": 226.35999999999999,
+  "Entry/exit pair cams (640 px input)|cpu_box|cap": 2.410053365467378,
+  "Entry/exit pair cams (640 px input)|gpu|ms": 25.184666666666665,
+  "Entry/exit pair cams (640 px input)|gpu|cap": 17.957543237060946
  },
  "lat": {
   "3|shared|cpu_laptop": {
@@ -504,5 +511,82 @@
    "queue_wait_s": 0.00393488208220952,
    "frame_latency_s": 0.029119548748876185
   }
+ },
+ "tolerance": {
+  "single": {
+   "pass_rate": 0.0,
+   "best_bike": 0.5260133843559704,
+   "best_car": 0.9355256220404236
+  },
+  "pair_exist": {
+   "pass_rate": 0.15,
+   "best_bike": 0.852571299642018,
+   "best_car": 0.9540178861414756
+  },
+  "pair_vari": {
+   "pass_rate": 0.8333333333333334,
+   "best_bike": 0.8633964681744027,
+   "best_car": 0.9551965055869405
+  }
+ },
+ "times": {
+  "S1 Reposition 1 cam per gate (test plan rows 5-7)": {
+   "rounds_lo": 4,
+   "rounds_hi": 10,
+   "weeks_lo": 6.0,
+   "weeks_hi": 25.0,
+   "end": "S1",
+   "bike": 0.43532192544945253,
+   "car": 0.906692587052925
+  },
+  "S2 + lighting trials (test plan rows 2-4)": {
+   "rounds_lo": 5,
+   "rounds_hi": 12,
+   "weeks_lo": 7.5,
+   "weeks_hi": 30.5,
+   "end": "S2",
+   "bike": 0.4428548566097662,
+   "car": 0.9201874689221169
+  },
+  "S6 Entry/exit pair, existing model (campus stock)": {
+   "rounds_lo": 1,
+   "rounds_hi": 4,
+   "weeks_lo": 1.5,
+   "weeks_hi": 11.0,
+   "end": "S6",
+   "bike": 0.8371138161157927,
+   "car": 0.9520928372891824
+  },
+  "S7 Pair: existing entry + new WDR exit cam": {
+   "rounds_lo": 1,
+   "rounds_hi": 3,
+   "weeks_lo": 2.5,
+   "weeks_hi": 9.5,
+   "end": "S7",
+   "bike": 0.8536109483309969,
+   "car": 0.9531001461497559
+  },
+  "S9 Pair: dedicated ANPR cameras": {
+   "rounds_lo": 1,
+   "rounds_hi": 2,
+   "weeks_lo": 4.5,
+   "weeks_hi": 11.0,
+   "end": "S9",
+   "bike": 0.8632754171399758,
+   "car": 0.9551646971518982
+  },
+  "Try S2 first, then move to pairs (S7)": {
+   "rounds_lo": 6,
+   "rounds_hi": 15,
+   "weeks_lo": 10.0,
+   "weeks_hi": 39.5,
+   "end": "S7",
+   "bike": 0.8536109483309969,
+   "car": 0.9531001461497559
+  }
+ },
+ "exp_rounds": {
+  "pair_exist": 2.591512795594428,
+  "pair_vari": 1.0046511627906978
  }
 }

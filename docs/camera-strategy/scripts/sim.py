@@ -108,6 +108,7 @@ def simulate_view(vtype, cond, cam, *, zone, height, lanes_in_view, plate_side,
                                          blur_px_near=float(np.median(blur_px)),
                                          q_exp=float(np.mean(q_exp)), q_noise=float(np.mean(q_noise)))
 
+PAIR_LANES = 1           # road width (lanes) each pair camera must cover; 2 = traffic not kept to its side
 FRONT_PLATE_BIKE = 0.35   # share of bikes that carry a usable FRONT plate (assumption; see sensitivity)
 
 def side(vtype, seen):
@@ -118,6 +119,16 @@ def side(vtype, seen):
 # ---------------------------------------------------------------- scenarios
 # Each scenario = list of camera views per gate; each view serves one direction.
 # A shared camera appears twice (once per direction it sees).
+def _z(zone, cam):
+    """Pair-camera capture zone. If a camera must cover the full road (PAIR_LANES=2) it has to
+    be mounted further back: shift the zone so the near edge respects the coverage minimum."""
+    c = CAMERAS[cam] if isinstance(cam, str) else cam
+    d_min = (PAIR_LANES * 3.5 + 1.0) / (2 * math.tan(math.radians(c["hfov"] / 2)))
+    far, near = zone
+    if near >= d_min:
+        return zone
+    return (far + d_min - near, d_min)
+
 def views(sc):
     S = []
     if sc == "S0":   # today: 1 wide cam per gate, inside garage looking toward the bright exit
@@ -146,42 +157,42 @@ def views(sc):
         S += [dict(dir="entry", seen="rear", bright=False, **common),
               dict(dir="exit", seen="front", bright=False, glare=True, **common)]
     elif sc == "S5":  # 6 cams of the EXISTING model (campus stock), one per lane, rear view each
-        S += [dict(dir="entry", cam="EXIST", zone=(6, 2.5), height=2.4, lanes_in_view=1, seen="rear",
+        S += [dict(dir="entry", cam="EXIST", zone=_z((6, 2.5), "EXIST"), height=2.4, lanes_in_view=PAIR_LANES, seen="rear",
                    bright=False, shutter=1/500, added_lux=0, occl={"car": .02, "bike": .10}, interior=300),
-              dict(dir="exit", cam="EXIST", zone=(6, 2.5), height=2.4, lanes_in_view=1, seen="rear",
+              dict(dir="exit", cam="EXIST", zone=_z((6, 2.5), "EXIST"), height=2.4, lanes_in_view=PAIR_LANES, seen="rear",
                    bright=True, shutter=1/500, added_lux=0, occl={"car": .02, "bike": .10})]
     elif sc == "S6":  # 6 cams existing model + LED flood on the backlit exit lane + exit cam tilted to crop the opening
-        S += [dict(dir="entry", cam="EXIST", zone=(6, 2.5), height=2.4, lanes_in_view=1, seen="rear",
+        S += [dict(dir="entry", cam="EXIST", zone=_z((6, 2.5), "EXIST"), height=2.4, lanes_in_view=PAIR_LANES, seen="rear",
                    bright=False, shutter=1/500, added_lux=0, occl={"car": .02, "bike": .10}, interior=300),
-              dict(dir="exit", cam="EXIST", zone=(6, 2.5), height=3.0, lanes_in_view=1, seen="rear",
+              dict(dir="exit", cam="EXIST", zone=_z((6, 2.5), "EXIST"), height=3.0, lanes_in_view=PAIR_LANES, seen="rear",
                    bright=False, shutter=1/500, added_lux=450, occl={"car": .02, "bike": .10})]
     elif sc == "S7":  # hybrid: existing cam on entry lane + new WDR varifocal + LED on exit lane
-        S += [dict(dir="entry", cam="EXIST", zone=(6, 2.5), height=2.4, lanes_in_view=1, seen="rear",
+        S += [dict(dir="entry", cam="EXIST", zone=_z((6, 2.5), "EXIST"), height=2.4, lanes_in_view=PAIR_LANES, seen="rear",
                    bright=False, shutter=1/500, added_lux=0, occl={"car": .02, "bike": .10}, interior=300),
-              dict(dir="exit", cam="VARI", zone=(9, 4), height=3.0, lanes_in_view=1, seen="rear",
+              dict(dir="exit", cam="VARI", zone=_z((9, 4), "VARI"), height=3.0, lanes_in_view=PAIR_LANES, seen="rear",
                    bright=True, shutter=1/800, added_lux=450, occl={"car": .02, "bike": .10})]
     elif sc == "S8":  # 6 new WDR varifocal cams (one per lane) + LED on exit lanes
-        S += [dict(dir="entry", cam="VARI", zone=(9, 4), height=2.6, lanes_in_view=1, seen="rear",
+        S += [dict(dir="entry", cam="VARI", zone=_z((9, 4), "VARI"), height=2.6, lanes_in_view=PAIR_LANES, seen="rear",
                    bright=False, shutter=1/800, added_lux=0, occl={"car": .02, "bike": .10}, interior=300),
-              dict(dir="exit", cam="VARI", zone=(9, 4), height=3.0, lanes_in_view=1, seen="rear",
+              dict(dir="exit", cam="VARI", zone=_z((9, 4), "VARI"), height=3.0, lanes_in_view=PAIR_LANES, seen="rear",
                    bright=True, shutter=1/800, added_lux=450, occl={"car": .02, "bike": .10})]
     elif sc == "S9":  # 6 dedicated ANPR cameras
-        S += [dict(dir=d, cam="ANPR", zone=(13, 7), height=2.8, lanes_in_view=1, seen="rear",
+        S += [dict(dir=d, cam="ANPR", zone=_z((13, 7), "ANPR"), height=2.8, lanes_in_view=PAIR_LANES, seen="rear",
                    bright=(d == "exit"), shutter=1/1000, added_lux=0, occl={"car": .02, "bike": .10},
                    interior=300 if d == "entry" else None) for d in ("entry", "exit")]
     return S
 
 SCEN_LABEL = {
-    "S0": "S0 Today: 3 cams as installed",
-    "S1": "S1 3 cams: reposition + settings",
+    "S0": "S0 Today: 1 camera per gate",
+    "S1": "S1 1 per gate: repositioned",
     "S2": "S2 S1 + LED lighting",
     "S3": "S3 S2 + heavy preprocessing",
-    "S4": "S4 S2 + optical zoom (3 cams)",
-    "S5": "S5 6 cams, existing model",
-    "S6": "S6 S5 + LED on exit lane",
-    "S7": "S7 Hybrid: 3 existing + 3 WDR",
-    "S8": "S8 6 new WDR varifocal cams",
-    "S9": "S9 6 dedicated ANPR cams",
+    "S4": "S4 S2 + optical zoom",
+    "S5": "S5 Pair per gate, existing model",
+    "S6": "S6 S5 + LED on exit camera",
+    "S7": "S7 Pair: existing entry + WDR exit",
+    "S8": "S8 Pair: 2 new WDR cams per gate",
+    "S9": "S9 Pair: 2 ANPR cams per gate",
 }
 
 def run_scenario(sc, front_plate=None):
@@ -248,12 +259,13 @@ def load(n_cams, kind, hw, fps=5.0, duty=0.25, gated=True, preproc=False):
     return dict(rho=rho, per_frame_ms=busy, queue_wait_s=wait, frame_latency_s=wait + service_s)
 
 # ---------------------------------------------------------------- cost model (PKR, indicative)
-PRICE = {  # (low, high)
+PRICE = {  # (low, high) - CASH only. Mounting/repositioning labour is done by university
+           # management: no cash cost, but it costs calendar time (see time model in charts.py).
     "cam_basic": (9000, 16000),        # 4MP fixed-lens IP bullet
     "cam_vari": (16000, 37000),        # 4MP motorised varifocal 120 dB WDR (e.g. DS-2CD1641FWD-IZ / DS-2CD2643G2-IZS)
     "cam_anpr": (120000, 300000),      # dedicated ANPR camera - price on request locally; assumption
-    "install": (10000, 25000),         # cable run, PoE port, bracket/pole, labour per camera point
-    "led": (8000, 20000),              # 100 W LED flood + fixing + power, per lane
+    "point_mat": (5000, 12000),        # materials for a NEW camera point: Cat6 run, PoE port share, bracket
+    "led": (6000, 15000),              # 100 W LED flood + fitting hardware (fitting done by management)
     "gpu_pc": (230000, 330000),        # desktop with RTX 5060 (card ~PKR 100-128k)
 }
 def cost(sc):
@@ -261,16 +273,13 @@ def cost(sc):
     def add(item, qty):
         nonlocal lo, hi
         lo += PRICE[item][0] * qty; hi += PRICE[item][1] * qty
-    if sc == "S0": pass
-    elif sc == "S1": add("install", 3 * 0.5)            # re-mount/re-cable existing
-    elif sc == "S2": add("install", 1.5); add("led", 6)
-    elif sc == "S3": add("install", 1.5); add("led", 6)  # compute cost handled separately
-    elif sc == "S4": add("install", 1.5); add("led", 6)
-    elif sc == "S5": add("install", 3 * 0.5 + 3)         # 3 extra from campus stock: install only
-    elif sc == "S6": add("install", 4.5); add("led", 3)
-    elif sc == "S7": add("install", 4.5); add("cam_vari", 3); add("led", 3)
-    elif sc == "S8": add("install", 6); add("cam_vari", 6); add("led", 3)
-    elif sc == "S9": add("install", 6); add("cam_anpr", 6)
+    if sc in ("S0", "S1"): pass                          # repositioning = management time only
+    elif sc in ("S2", "S3", "S4"): add("led", 6)         # 2 floods per gate
+    elif sc == "S5": add("point_mat", 3)                 # 3 extra cameras from campus stock
+    elif sc == "S6": add("point_mat", 3); add("led", 3)
+    elif sc == "S7": add("point_mat", 3); add("cam_vari", 3); add("led", 3)
+    elif sc == "S8": add("point_mat", 3); add("cam_vari", 6); add("led", 3)
+    elif sc == "S9": add("point_mat", 3); add("cam_anpr", 6)
     return lo, hi
 CAM_COUNT = {"S0": 3, "S1": 3, "S2": 3, "S3": 3, "S4": 3, "S5": 6, "S6": 6, "S7": 6, "S8": 6, "S9": 6}
 CAM_KIND = {k: ("shared" if CAM_COUNT[k] == 3 else "lane") for k in CAM_COUNT}
